@@ -24,11 +24,10 @@
 
          (server-start)
 
-         (set-face-attribute 'default nil :font "SF Mono" :height 130)
+         (set-face-attribute 'default nil :font "Cascadia Mono" :height 140)
          ;; Note: compile command execute an non-interactive shell. Path here is unrelated.
          (dolist (dir
-                  '("/Applications/Racket v9.2/bin/"
-                    "/Library/Developer/CommandLineTools/usr/bin/"
+                  '("/Library/Developer/CommandLineTools/usr/bin/"
                     "/opt/homebrew/bin/"
                     "/Library/TeX/texbin/"
                     "/Users/slbtty/.opam/5.5.0/bin/"))
@@ -104,8 +103,7 @@
     ;; by default jinx->enchant->aspell->dicts
     (setopt jinx-languages "en_CA fr")))
 
-(use-package hl-todo
-  :hook ((prog-mode text-mode) . hl-todo-mode)
+(use-package hl-todo :init (global-hl-todo-mode)
   :custom
   (hl-todo-keyword-faces
    `(("TODO" error bold)
@@ -113,22 +111,19 @@
      ("NOTE" success bold))))
 
 (use-package smartparens
-  :hook (prog-mode text-mode markdown-mode)
+  :hook (prog-mode text-mode)
   :config (require 'smartparens-config))
 
 (use-package minions :init (minions-mode))
 (use-package zoom :init (zoom-mode))
 (use-package move-text :init (move-text-default-bindings))
-(use-package transpose-frame)
 (use-package golden-ratio-scroll-screen)
 (use-package magit)
 
 
 ;; [ Minad ]
 
-(use-package vertico :init (vertico-mode)
-  :custom
-  (vertico-cycle t))
+(use-package vertico :init (vertico-mode))
 (use-package marginalia :init (marginalia-mode))
 (use-package corfu :init (global-corfu-mode)
   :custom
@@ -144,8 +139,6 @@
   (completion-styles '(orderless basic))
   (completion-category-overrides '((file (styles partial-completion)))))
 (use-package consult)
-
-
 
 ;; [ Major/Language Modes ]
 
@@ -170,15 +163,13 @@
     (eval `(use-package asy-mode :ensure nil :defer t
              :load-path ,asy-path))))
 
-;; Racket
 (use-package racket-mode)
+
 (use-package typst-ts-mode :vc (:url "https://codeberg.org/meow_king/typst-ts-mode.git")
   :config (setq typst-ts-indent-offset 2))
 
-;; OCaml
 (use-package tuareg :defer t)
 
-;; eglot
 (use-package eglot
   :ensure nil
   :config
@@ -244,6 +235,4 @@
  ("M-x" . exit-minibuffer)
  )
 
-;;
-(recentf-open-files)
 (add-hook 'emacs-startup-hook 'delete-other-windows)
