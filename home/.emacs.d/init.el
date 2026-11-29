@@ -79,6 +79,8 @@
  )
 
 (defalias 'yes-or-no-p 'y-or-n-p)
+(setq auto-save-file-name-transforms
+      `((".*" "~/.emacs.d/auto-saves/" t)))
 
 
 ;; [ Universal Modes ]
@@ -95,6 +97,7 @@
 
 ;; external
 
+(use-package ghostel :defer t)
 (use-package mode-line-bell :init (mode-line-bell-mode))
 
 (when (not IS-WINDOWS)
@@ -112,14 +115,13 @@
 
 (use-package smartparens
   :hook (prog-mode text-mode)
+  :init (electric-pair-mode -1)
   :config (require 'smartparens-config))
 
 (use-package minions :init (minions-mode))
 (use-package zoom :init (zoom-mode))
 (use-package move-text :init (move-text-default-bindings))
 (use-package golden-ratio-scroll-screen)
-(use-package magit)
-
 
 ;; [ Minad ]
 
@@ -163,7 +165,8 @@
     (eval `(use-package asy-mode :ensure nil :defer t
              :load-path ,asy-path))))
 
-(use-package racket-mode)
+(use-package racket-mode :mode ("\\.rhm\\'" . racket-hash-lang-mode))
+(use-package clojure-ts-mode :custom (clojure-ts-indent-style 'fixed))
 
 (use-package typst-ts-mode :vc (:url "https://codeberg.org/meow_king/typst-ts-mode.git")
   :config (setq typst-ts-indent-offset 2))
