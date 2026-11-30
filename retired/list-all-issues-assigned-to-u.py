@@ -2,11 +2,14 @@
 import requests
 import sys
 
-username="shenlebantongying"
-token=""
-aAuth=(username,token)
+username = "shenlebantongying"
+token = ""
+aAuth = (username, token)
 
-r = requests.get("https://api.github.com/orgs/ArtifactCabinet/issues?filter=all&state=all",auth=aAuth)
+r = requests.get(
+    "https://api.github.com/orgs/ArtifactCabinet/issues?filter=all&state=all",
+    auth=aAuth,
+)
 
 print(r.text)
 
